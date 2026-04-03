@@ -1,81 +1,59 @@
-﻿# Portal Caminho da Fé - Campos do Jordão
+# CaminhoangularApp
 
-Portal multipágina focado em peregrinação + turismo local, com mapa interativo, listagens de parceiros e agora com fluxo transacional para `avaliações`, `reservas` e `pagamentos` (modo mock).
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.6.
 
-## Estrutura
+## Development server
 
-- `index.html` (Home)
-- `roteiro.html`
-- `hospedagens.html` (inclui reservas, pagamentos e avaliações)
-- `restaurantes.html`
-- `apoios.html`
-- `dicas.html`
-- `valores.html`
-- `pagamento-mock.html` (tela de simulação de pagamento)
-- `styles.css`
-- `scripts/app.js`
-- `data/*.json`
-- `backend/CaminhoDaFe.Api` (API ASP.NET Core + SQLite)
+To start a local development server, run:
 
-## Executar frontend
-
-```powershell
-cd "c:\Users\Luis Guilherme\Desktop\Caminho da Fe"
-.\iniciar-site-utf8.bat
+```bash
+ng serve
 ```
 
-Acesse: `http://127.0.0.1:5501`
+Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## Executar backend
+## Code scaffolding
 
-```powershell
-cd "c:\Users\Luis Guilherme\Desktop\Caminho da Fe\backend\CaminhoDaFe.Api"
-dotnet run
+Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+
+```bash
+ng generate component component-name
 ```
 
-API padrão: `http://localhost:5136`
+For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
 
-## Endpoints principais
+```bash
+ng generate --help
+```
 
-- `GET /api/health`
-- `GET /api/reviews/{partnerId}`
-- `GET /api/reviews/{partnerId}/summary`
-- `POST /api/reviews`
-- `POST /api/reservations`
-- `GET /api/reservations/{id}`
-- `GET /api/payments/{id}`
-- `POST /api/payments/{id}/confirm`
-- `POST /api/payments/{id}/fail`
+## Building
 
-## Fluxos implementados
+To build the project run:
 
-### 1) Avaliações
+```bash
+ng build
+```
 
-Na página `hospedagens.html`:
+This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
-- selecionar hospedagem
-- enviar nota de 1 a 5 e comentário
-- consultar média e histórico em tempo real pela API
+## Running unit tests
 
-### 2) Reservas
+To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
 
-Na página `hospedagens.html`:
+```bash
+ng test
+```
 
-- selecionar hospedagem (exceto mosteiro)
-- preencher dados de check-in, noites, hóspedes e valor total
-- criar reserva via API
+## Running end-to-end tests
 
-### 3) Pagamentos (mock)
+For end-to-end (e2e) testing, run:
 
-Após criar reserva:
+```bash
+ng e2e
+```
 
-- atualizar status de pagamento
-- confirmar pagamento
-- simular falha
-- abrir `pagamento-mock.html` com `paymentId`
+Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
-## Observações
+## Additional Resources
 
-- O fluxo de pagamento está em `mock` para validação de jornada.
-- Próximo passo natural: trocar por gateway real (Mercado Pago, Stripe, etc.).
-- `app.js` usa como padrão `http://localhost:5136/api`, com override opcional por `window.CAMINHO_API_BASE` ou `localStorage.caminho_api_base`.
+For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
